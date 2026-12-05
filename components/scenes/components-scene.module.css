@@ -1,0 +1,62 @@
+/* Motion specific to the "Components vs elements" Stage. */
+
+/* A Component element: dashed, because it stands for elements React hasn't produced yet. */
+.component {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 8px 8px;
+  border: 1.5px dashed color-mix(in srgb, var(--fuchsia) 70%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fuchsia) 6%, var(--surface-1));
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--surface-0);
+  font-size: 11px;
+  font-weight: 600;
+  animation: pop 420ms var(--ease-pop) both;
+}
+
+.badgeHost {
+  background: var(--primary);
+}
+
+.badgeComponent {
+  background: var(--fuchsia);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* What reaches the DOM: Host elements light up while Component elements step back. */
+.hostLit {
+  animation: hostLit 900ms var(--ease-out-soft) both;
+}
+
+@keyframes hostLit {
+  to {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+}
+
+.recede {
+  animation: recede 700ms var(--ease-out-soft) both;
+}
+
+@keyframes recede {
+  to {
+    border-color: color-mix(in srgb, var(--fuchsia) 35%, transparent);
+    background: transparent;
+  }
+}

@@ -1,0 +1,31 @@
+/* Motion specific to the "Pure components & StrictMode" Stage. */
+
+/* What a call's result amounts to. */
+.verdict {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--surface-0);
+  font-size: 11px;
+  font-weight: 600;
+  animation: pop 420ms var(--ease-pop) both;
+}
+
+.good {
+  background: var(--positive);
+}
+
+.bad {
+  background: var(--warning);
+}
+
+.muted {
+  background: var(--muted-foreground);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}

@@ -1,0 +1,45 @@
+/*
+ * One entry of the hook list. The shared `.chip` has a fixed 28px height, so
+ * these two-line entries get their own box with room above and below.
+ */
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/*
+ * The input glows green while React attaches its DOM node to the ref, then
+ * settles back to its normal border. Focus is a separate, primary ring.
+ */
+
+.attached {
+  animation: attached 1000ms var(--ease-out-soft) both;
+}
+
+@keyframes attached {
+  0% {
+    border-color: var(--line);
+    background-color: var(--surface-1);
+    box-shadow: none;
+  }
+  25% {
+    border-color: var(--positive);
+    background-color: color-mix(in srgb, var(--positive) 12%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--positive) 30%, transparent);
+  }
+  100% {
+    border-color: var(--line);
+    background-color: var(--surface-1);
+    box-shadow: none;
+  }
+}

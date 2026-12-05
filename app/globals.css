@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-code);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-positive: var(--positive);
+  --color-warning: var(--warning);
+  --color-fuchsia: var(--fuchsia);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-hard-shadow: var(--hard-shadow);
+  --color-code-bg: var(--code-bg);
+  --color-code-header: var(--code-header);
+  --color-code-border: var(--code-border);
+  --color-code-muted: var(--code-muted);
+  --color-code-heading: var(--code-heading);
+  --color-code-accent: var(--code-accent);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/*
+ * Drafting-table palette. Light is cool tracing paper with blue-black ink;
+ * dark is a deep ink-navy board. React's cyan stays the one accent in both.
+ * Chrome is square (radius 0); only the Stage restores a radius for its cells.
+ * The code panel stays dark in both themes so syntax colors read the same.
+ */
+:root {
+  color-scheme: light;
+
+  --surface-0: #eef1f0;
+  --surface-1: #f8faf9;
+  --surface-2: #e4e8e7;
+  --surface-3: #d5dbda;
+
+  --background: var(--surface-0);
+  --foreground: #39434c;
+  --heading: #0f1a22;
+  --card: var(--surface-1);
+  --card-foreground: #39434c;
+  --popover: var(--surface-1);
+  --popover-foreground: #39434c;
+
+  --primary: #0a7ea4;
+  --primary-hover: #086b8c;
+  --primary-active: #065a75;
+  --primary-foreground: #ffffff;
+
+  --secondary: #d5dbda;
+  --secondary-foreground: #0f1a22;
+  --muted: var(--surface-2);
+  --muted-foreground: #56636d;
+  --accent: var(--surface-3);
+  --accent-foreground: #0f1a22;
+
+  --positive: #1f7f62;
+  --destructive: #c8303f;
+  --warning: #a86a12;
+  --fuchsia: #9a3cbf;
+
+  --border: #cdd4d3;
+  --input: #cdd4d3;
+  --ring: #0a7ea4;
+  --line: #0f1a22;
+  --hard-shadow: #0f1a22;
+  --grid: rgb(10 126 164 / 0.07);
+
+  --code-bg: #0d141b;
+  --code-header: #131c25;
+  --code-border: #233140;
+  --code-muted: #627384;
+  --code-heading: #eef4f7;
+  --code-accent: #61dafb;
+
+  --radius: 0rem;
+  --stage-radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --surface-0: #0a1016;
+  --surface-1: #0f171f;
+  --surface-2: #16212b;
+  --surface-3: #1f2c38;
+
+  --foreground: #bccad4;
+  --heading: #eef4f7;
+  --card-foreground: #bccad4;
+  --popover: var(--surface-2);
+  --popover-foreground: #bccad4;
+
+  --primary: #61dafb;
+  --primary-hover: #8ae4fc;
+  --primary-active: #2fc6ef;
+  --primary-foreground: #0a1016;
+
+  --secondary: #1f2c38;
+  --secondary-foreground: #eef4f7;
+  --muted-foreground: #8597a5;
+  --accent-foreground: #eef4f7;
+
+  --positive: #3fb895;
+  --destructive: #f2626f;
+  --warning: #f0c14b;
+  --fuchsia: #c884e6;
+
+  --border: #1f2d39;
+  --input: #1f2d39;
+  --ring: #61dafb;
+  --line: #4a6072;
+  --hard-shadow: #04080b;
+  --grid: rgb(97 218 251 / 0.05);
+
+  --code-bg: #0d141b;
+  --code-header: #131c25;
+  --code-border: #233140;
+  --code-muted: #627384;
+  --code-heading: #eef4f7;
+  --code-accent: #61dafb;
+}
+
+/* The Stage keeps rounded cells while the chrome around it stays square. */
+.stage-surface {
+  --radius: var(--stage-radius);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Slim square thumb: no track or arrows, and a transparent border insets the
+   * thumb from the edge until it is hovered.
+   */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 32px;
+    min-width: 32px;
+    border: 3px solid transparent;
+    border-radius: 0;
+    background: color-mix(in srgb, var(--scrollbar-thumb, var(--muted-foreground)) 35%, transparent)
+      padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: color-mix(in srgb, var(--scrollbar-thumb, var(--muted-foreground)) 60%, transparent);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background-color: var(--primary);
+  }
+
+  /* Setting these where ::-webkit-scrollbar works would override the pill above. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--scrollbar-thumb, var(--muted-foreground)) 35%, transparent)
+        transparent;
+    }
+  }
+}
+
+/* The code panel is dark in both themes, so its scrollbar is too. */
+.code-surface {
+  --scrollbar-thumb: var(--code-muted);
+}
+
+.code-surface ::-webkit-scrollbar-thumb:active {
+  background-color: var(--code-accent);
+}
+
+/* Pausing a Lesson freezes every Stage animation where it is. */
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+}

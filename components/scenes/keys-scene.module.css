@@ -1,0 +1,53 @@
+/* Motion specific to the "Keys & lists" Stage. */
+
+.key {
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--fuchsia) 60%, transparent);
+  border-radius: 6px;
+  color: var(--fuchsia);
+  font-size: 12px;
+}
+
+.keyLit {
+  animation: keyLit 900ms var(--ease-pop) both;
+}
+
+@keyframes keyLit {
+  50% {
+    scale: 1.2;
+  }
+  to {
+    background: color-mix(in srgb, var(--fuchsia) 20%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--fuchsia) 25%, transparent);
+  }
+}
+
+/* What a key named in the render before. */
+.verdict {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--surface-0);
+  font-size: 11px;
+  font-weight: 600;
+  animation: pop 420ms var(--ease-pop) both;
+}
+
+.same {
+  background: var(--positive);
+}
+
+.other {
+  background: var(--warning);
+}
+
+.new {
+  background: var(--primary);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}

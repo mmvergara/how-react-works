@@ -1,0 +1,21 @@
+/* Motion and marks specific to the "Immutable updates" Stage. */
+
+/* Outlines the object React keeps as state. */
+.ring {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--fuchsia);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* The state mark leaving an object as React moves on to the next one. */
+.leaving {
+  animation: leaving 400ms var(--ease-out-soft) both;
+}
+
+@keyframes leaving {
+  to {
+    opacity: 0;
+  }
+}

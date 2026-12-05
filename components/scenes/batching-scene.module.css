@@ -1,0 +1,62 @@
+/* Motion specific to the "setState and batching" Stage. */
+
+/* A setLikes line lights up as its update leaves for the queue. */
+.callLit {
+  animation: callLit 1000ms var(--ease-out-soft) both;
+}
+
+@keyframes callLit {
+  0% {
+    background: transparent;
+  }
+  35% {
+    background: color-mix(in srgb, var(--fuchsia) 28%, transparent);
+  }
+  100% {
+    background: color-mix(in srgb, var(--fuchsia) 10%, transparent);
+  }
+}
+
+.update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1.5px solid color-mix(in srgb, var(--fuchsia) 60%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--fuchsia) 7%, var(--surface-1));
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.updateText {
+  color: var(--heading);
+}
+
+.result {
+  margin-left: auto;
+  color: var(--positive);
+  font-weight: 600;
+}
+
+.snapshot {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--warning);
+  color: var(--surface-0);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pop {
+  animation: pop 420ms var(--ease-pop) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}

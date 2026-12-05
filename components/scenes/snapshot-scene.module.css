@@ -1,0 +1,26 @@
+/* Motion specific to the "State as a snapshot" Stage. */
+
+/* Doubled selectors outrank the shared box's border. */
+.older.older {
+  border-style: dashed;
+}
+
+/* The render whose handler is running, or has code still waiting to run. */
+.running.running {
+  border-color: var(--fuchsia);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fuchsia) 25%, transparent);
+}
+
+/* A render's card stepping back as a newer render arrives. */
+.replaced {
+  animation: replaced 600ms var(--ease-out-soft) both;
+}
+
+@keyframes replaced {
+  from {
+    border-style: solid;
+  }
+  50% {
+    scale: 0.97;
+  }
+}

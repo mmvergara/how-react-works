@@ -1,0 +1,94 @@
+/* Motion for the node-and-arrow tree (ADR 0001). */
+
+.fadeIn {
+  animation: fadeIn 500ms var(--ease-out-soft) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.arrow {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.optional {
+  stroke-dasharray: 5 5;
+}
+
+.labelBack {
+  fill: var(--surface-2);
+}
+
+.label {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 3px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.focus {
+  animation: focus 700ms var(--ease-out-soft) both;
+}
+
+@keyframes focus {
+  to {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 16%, var(--surface-1));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+}
+
+/* Only the contents fade: the node stays opaque so arrows don't show through. */
+.faded > * {
+  animation: faded 500ms var(--ease-out-soft) both;
+  animation-delay: inherit;
+}
+
+@keyframes faded {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--surface-0);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: pop 420ms var(--ease-pop) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}

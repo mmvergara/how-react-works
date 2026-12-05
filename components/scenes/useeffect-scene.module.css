@@ -1,0 +1,35 @@
+/*
+ * The browser paint. React has committed the DOM, and this band sweeps across
+ * the page before the Effect is allowed to run.
+ */
+
+.paint {
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    color-mix(in srgb, var(--primary) 22%, transparent) 50%,
+    transparent 64%
+  );
+  animation: paint 900ms var(--ease-out-soft) both;
+  pointer-events: none;
+}
+
+@keyframes paint {
+  0% {
+    translate: -50% 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    translate: 50% 0;
+    opacity: 0;
+  }
+}
+
+.screen {
+  overflow: hidden;
+}

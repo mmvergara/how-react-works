@@ -1,0 +1,41 @@
+/* Motion specific to the "How a render works" Stage. */
+
+/* Recap */
+
+.phase {
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 6px;
+  border: 1.5px solid var(--packet-color);
+  border-radius: 10px;
+  background: var(--surface-0);
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--hard-shadow);
+  animation: phaseIn 560ms var(--ease-pop) both;
+}
+
+.phase b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--packet-color);
+  color: var(--surface-0);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+@keyframes phaseIn {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}

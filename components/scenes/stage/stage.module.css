@@ -1,0 +1,357 @@
+/*
+ * Shared Stage motion. Every animation uses the shared curves and `both` fill,
+ * and is sequenced with inline `animation-delay` (ADR 0001).
+ */
+
+.zone {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 400ms var(--ease-out-soft), filter 400ms var(--ease-out-soft);
+}
+
+.zone[data-dimmed="true"] {
+  opacity: 0.45;
+  filter: saturate(0.6);
+}
+
+.zoneLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.zoneLabel::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+.card {
+  position: relative;
+  flex: 1;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow:
+    0 12px 24px rgb(0 0 0 / 0.22);
+  overflow: hidden;
+}
+
+.enter {
+  animation: enter 620ms var(--ease-pop) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.9;
+  }
+}
+
+/* Elements pop into place, overshooting slightly before they settle. */
+.enterRow {
+  transform-origin: left center;
+  animation: enterRow 480ms var(--ease-pop) both;
+}
+
+@keyframes enterRow {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.6;
+  }
+}
+
+.fadeIn {
+  animation: fadeIn 500ms var(--ease-out-soft) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Focus moving between Zones: the previous Step's dimming eases to the new one. */
+.dimIn {
+  animation: dimIn 450ms var(--ease-out-soft) both;
+}
+
+@keyframes dimIn {
+  from {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.lightUp {
+  animation: lightUp 450ms var(--ease-out-soft) both;
+}
+
+@keyframes lightUp {
+  from {
+    opacity: 0.45;
+    filter: saturate(0.6);
+  }
+  50% {
+    scale: 1.015;
+  }
+}
+
+/* Swap: the old value leaves as the new one arrives. */
+.swap {
+  display: inline-grid;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+.swapOut {
+  animation: swapOut 360ms var(--ease-out-soft) both;
+}
+
+.swapIn {
+  animation: swapIn 520ms var(--ease-pop) both;
+}
+
+@keyframes swapOut {
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.flash {
+  animation: flash 1100ms var(--ease-out-soft) both;
+}
+
+@keyframes flash {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent);
+    background-color: transparent;
+  }
+  25% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 35%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 60%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+}
+
+/* Connectors */
+
+.connector {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+  stroke-linecap: round;
+}
+
+.connectorActive {
+  stroke: var(--packet-color);
+  animation: dashFlow 900ms linear infinite, connectorOn 400ms var(--ease-out-soft) both;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes connectorOn {
+  from {
+    stroke: var(--line);
+  }
+}
+
+/* Packets ride their Connector's path, then fade into the target Zone. */
+
+.packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-rotate: 0deg;
+  offset-anchor: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border: 1.5px solid var(--packet-color);
+  border-radius: 999px;
+  background: var(--surface-0);
+  color: var(--packet-color);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--surface-0) 80%, transparent),
+    0 6px 18px color-mix(in srgb, var(--packet-color) 35%, transparent);
+  animation: travel var(--travel-ms) var(--ease-out-soft) both;
+  z-index: 5;
+}
+
+.packet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--packet-color);
+  box-shadow: 0 0 10px var(--packet-color);
+}
+
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    scale: 0.7;
+  }
+  12% {
+    opacity: 1;
+    scale: 1;
+  }
+  86% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+/* Element tree */
+
+.box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.box .box {
+  background: var(--surface-1);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.chip .chip {
+  height: 22px;
+  padding: 0 6px;
+  background: var(--surface-1);
+}
+
+.changedOld {
+  animation: changedOld 700ms var(--ease-out-soft) both;
+}
+
+@keyframes changedOld {
+  to {
+    border-color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+  }
+}
+
+.changedNew {
+  animation: changedNew 700ms var(--ease-out-soft) both;
+}
+
+@keyframes changedNew {
+  to {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+}
+
+/* Real DOM */
+
+.cursor {
+  position: absolute;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  animation: cursorIn 700ms var(--ease-out-soft) both;
+  pointer-events: none;
+}
+
+@keyframes cursorIn {
+  0% {
+    opacity: 0;
+    translate: 40px 46px;
+  }
+  60% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  75% {
+    scale: 0.82;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.ripple {
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--fuchsia);
+  border-radius: 9px;
+  animation: ripple 700ms var(--ease-out-soft) both;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 1;
+    scale: 0.8;
+  }
+  to {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
