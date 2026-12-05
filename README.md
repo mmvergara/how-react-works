@@ -1,32 +1,32 @@
+<div align="center">
+
+<img src="./public/brand/logo-mark-white.svg" width="120" alt="How React Works logo" />
+
 # How React Works
 
-Animated, step-by-step lessons on what React does under the hood.
+**See what React does under the hood.**<br />
+Animated, step-by-step lessons on rendering, reconciliation, state and effects, with the code beside every step.
 
-Each Lesson plays out on a Stage: watch a component render into an Element tree, see React work out what changed, and spot the single DOM node a click actually changes. Step through at your own pace, or press Play and watch it run.
+[![Live site](https://img.shields.io/badge/live-how--react--works.vercel.app-0a7ea4)](https://how-react-works.vercel.app)
+[![License: MIT](https://img.shields.io/github/license/mmvergara/how-react-works?color=0a7ea4)](./LICENSE)
+[![Stars](https://img.shields.io/github/stars/mmvergara/how-react-works?style=flat&color=0a7ea4)](https://github.com/mmvergara/how-react-works/stargazers)
 
-## Course
+<a href="https://how-react-works.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/screens/lesson-dark.png" />
+    <img src="./public/screens/lesson-light.png" width="840" alt="The How a render works Lesson: a Step guide on the left, the animated Stage in the middle and the code panel on the right" />
+  </picture>
+</a>
 
-The Course follows [react.dev's Learn path](https://react.dev/learn) first, then covers what it doesn't teach.
+[Open the course](https://how-react-works.vercel.app) · [Development](#development)
 
-1. **Describing the UI**: JSX to elements, Components vs elements, Keys & lists, Pure components & StrictMode, Your UI as a tree
-2. **Adding Interactivity**: State is a hook's memory, How a render works, Why a component re-renders, State as a snapshot, setState & batching, Immutable updates
-3. **Managing State**: Preserving & resetting state, Context
-4. **Escape Hatches**: Refs, useEffect timing, Layout effects
-5. **Performance**: Memoization
-6. **Fiber**: The Fiber tree, Render vs commit phase, Scheduling
-7. **Concurrent React**: Transitions, Suspense
-8. **Server**: Server Components, Hydration
+</div>
 
-JSX to elements, Components vs elements, How a render works and setState & batching are playable today; the rest are on the way.
+Most React explanations are walls of text about trees you have to picture in your head. Here you watch it happen: a component renders into an Element tree, React compares it with the last one, and only the DOM node that changed lights up.
 
-## Keyboard
+Each Lesson follows one idea from code to pixels, a Step at a time. There are no accounts and nothing to install.
 
-| Key | Action |
-| --- | --- |
-| `←` `→` | Previous / next Step |
-| `Space` | Play / pause |
-| `R` | Replay the current Step |
-| `Ctrl K` / `⌘ K` | Search lessons |
+<!-- Demo video: drag the .mp4 here in GitHub's editor. -->
 
 ## Development
 
@@ -36,8 +36,6 @@ pnpm dev     # http://localhost:3000
 pnpm check   # lint, typecheck, test, build
 ```
 
-Built with Next.js, Tailwind CSS and shadcn/ui. There are no accounts.
-
 ## License
 
-MIT
+[MIT](./LICENSE)

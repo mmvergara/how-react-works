@@ -42,3 +42,7 @@ next-env.d.ts
 react.dev/
 .scratch/
 docs
+GLOSSARY.md
+# Local agent tooling
+.claude
+skills-lock.json

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local reference copy of the react.dev docs:
     "react.dev/**",
+    // Local, untracked agent tooling:
+    ".claude/**",
   ]),
 ]);
 

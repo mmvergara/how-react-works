@@ -1,7 +1,8 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { JetBrains_Mono, Noto_Sans, Poppins } from "next/font/google"
 
 import "./globals.css"
+import { SITE } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { ThemeProvider } from "next-themes"
 
@@ -14,12 +15,31 @@ const display = Poppins({
 const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "How React Works",
-    template: "%s · How React Works",
+    default: `${SITE.name}: ${SITE.tagline}`,
+    template: `%s · ${SITE.name}`,
   },
-  description:
-    "Animated, step-by-step lessons on what React does under the hood: rendering, reconciliation, Fiber, hooks and more.",
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: SITE.keywords,
+  authors: [SITE.author],
+  creator: SITE.author.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef1f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1016" },
+  ],
 }
 
 export default function RootLayout({
