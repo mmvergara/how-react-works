@@ -1,7 +1,7 @@
 export const SITE = {
   name: "How React Works",
   /** Production origin, used for canonical URLs, the sitemap and social cards. */
-  url: "https://how-react-works.vercel.app",
+  url: "https://learn-how-react-works.vercel.app",
   repoUrl: "https://github.com/mmvergara/how-react-works",
   author: { name: "mmvergara", url: "https://github.com/mmvergara" },
   tagline: "See what React does under the hood",
